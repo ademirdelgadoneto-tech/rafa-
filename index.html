@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fala tropa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body><body>
+
+<div class="fundo-animado"></div>
+
+<div class="container"> 
+    <h1>AMO MINHA NENEM🌪️🎀</h1>
+    <p>vamos sair amanha e tirar muitas fotinas >_></p>
+
+    <div class="saudacao" id="msg">beijinhos no peito esquerdo</div>
+    <button onclick="mudarNome()">LINDA</button>
+</div>
+
+<div id="historico"></div>
+<script>
+
+let elogios = [
+     "Eu te amo mais que tudo nesse mundo",
+                "Raiz do meu sorriso",
+                "Perfeição da minha vida",
+                "Meu sorriso resplandecente",
+                "Você ilumina meus dias ",
+                "Quero viver pra sempre com você ",
+                "Você é meu porto seguro ",
+                "Minha princesa linda 🎀",
+];
+
+function mudarNome(){
+
+    let numeroAleatorio = Math.floor(Math.random() * elogios.length);
+    let texto = elogios[numeroAleatorio];
+
+    let msg = document.getElementById("msg");
+    msg.style.opacity = 0;
+
+    setTimeout(() => {
+        msg.textContent = texto;
+        msg.style.opacity = 1;
+    }, 200);
+
+    // Criar bloco flutuante
+    let novaMsg = document.createElement("div");
+    novaMsg.classList.add("mensagem-flutuante");
+    novaMsg.textContent = texto;
+
+    novaMsg.style.top = Math.random() * 90 + "vh";
+    novaMsg.style.left = "0px";
+
+    document.getElementById("historico").appendChild(novaMsg);
+}
+
+/* Criar MUITOS corações */
+let fundo = document.querySelector(".fundo-animado");
+
+setInterval(() => {
+    let icone = document.createElement("div");
+    icone.classList.add("icone");
+
+    icone.textContent = Math.random() > 0.5 ? "💖" : "🎀";
+
+    icone.style.left = Math.random() * 100 + "vw";
+    icone.style.animationDuration = (5 + Math.random() * 5) + "s";
+    icone.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    fundo.appendChild(icone);
+
+    setTimeout(() => {
+        icone.remove();
+    }, 10000);
+
+}, 150);
+
+</script>
+
+
+</body>
+
+</body>
+</html>
+

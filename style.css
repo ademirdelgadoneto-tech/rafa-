@@ -1,0 +1,109 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FUNDO */
+.fundo-animado {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Corações individuais */
+.icone {
+    position: absolute;
+    font-size: 25px;
+    animation: cair 8s linear infinite;
+    opacity: 0.8;
+}
+
+/* Animação cair + rotacionar */
+@keyframes cair {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Container principal */
+.container {
+    position: relative;
+    z-index: 2;
+    background-color: #fff0f3;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Texto principal */
+.saudacao {
+    font-size: 1.6em;
+    color: #d63384;
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 40px;
+    transition: opacity 0.3s ease;
+}
+
+/* Botão */
+button {
+    background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Histórico espalhado */
+#historico {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mensagem-flutuante {
+    position: absolute;
+    background: rgba(255, 192, 203, 0.8);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    animation: mover 10s linear forwards;
+    white-space: nowrap;
+}
+
+/* Movimento lateral */
+@keyframes mover {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100vw);
+        opacity: 0;
+    }
+}
